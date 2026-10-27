@@ -1,0 +1,13 @@
+{
+  "origen": "SetFit/amazon_reviews_multi_es",
+  "url": "https://huggingface.co/datasets/SetFit/amazon_reviews_multi_es",
+  "revision": "16015418b488c9186fce74b058877ea939ca934d",
+  "fecha_primera_descarga": "2026-10-27",
+  "semilla": 42,
+  "muestra_por_etiqueta": {
+    "train": 2000,
+    "validation": 300,
+    "test": 300
+  },
+  "uso": "Proyecto académico. No redistribuir los textos del corpus."
+}
