@@ -1,0 +1,26 @@
+# Entorno virtual
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Caché de pruebas y notebooks
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Editor y archivos temporales
+.vscode/
+*.log
+
+# Datos y modelos pesados
+data/*.csv
+data/*.parquet
+artifacts/*.joblib
+artifacts/*.pkl
