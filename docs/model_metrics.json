@@ -1,0 +1,105 @@
+{
+  "fecha_utc": "2026-10-28T16:08:18.379845+00:00",
+  "modo_rapido": false,
+  "semilla": 42,
+  "clases_ordenadas": [
+    "negativo",
+    "neutral",
+    "positivo"
+  ],
+  "tamano": {
+    "train": 10000,
+    "validation": 1500,
+    "test": 1500
+  },
+  "baseline_f1_macro_validacion": 0.19048,
+  "seleccion": {
+    "modelo": "regresion_logistica",
+    "metodo_nlp": "lemma",
+    "ngramas": [
+      1,
+      2
+    ],
+    "f1_macro_validacion_inicial": 0.59604,
+    "hiperparametros_cv": {
+      "modelo__C": 2.0
+    },
+    "f1_macro_cv": 0.57015,
+    "f1_macro_validacion_ajustado": 0.59753,
+    "usa_modelo_ajustado": true,
+    "parametros_finales": {
+      "C": 2.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "prueba": {
+    "accuracy": 0.696,
+    "f1_macro": 0.60145,
+    "classification_report": {
+      "negativo": {
+        "precision": 0.7088235294117647,
+        "recall": 0.8033333333333333,
+        "f1-score": 0.753125,
+        "support": 600.0
+      },
+      "neutral": {
+        "precision": 0.4027777777777778,
+        "recall": 0.19333333333333333,
+        "f1-score": 0.26126126126126126,
+        "support": 300.0
+      },
+      "positivo": {
+        "precision": 0.7455621301775148,
+        "recall": 0.84,
+        "f1-score": 0.7899686520376176,
+        "support": 600.0
+      },
+      "accuracy": 0.696,
+      "macro avg": {
+        "precision": 0.6190544791223525,
+        "recall": 0.6122222222222222,
+        "f1-score": 0.601451637766293,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.6623098193912674,
+        "recall": 0.696,
+        "f1-score": 0.6694897130672992,
+        "support": 1500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        482,
+        55,
+        63
+      ],
+      [
+        133,
+        58,
+        109
+      ],
+      [
+        65,
+        31,
+        504
+      ]
+    ],
+    "total_errores": 456
+  },
+  "modelo_path": "artifacts/modelo_sentimientos.joblib",
+  "comparacion_path": "docs/model_comparison.csv",
+  "version_sklearn": "1.9.1"
+}

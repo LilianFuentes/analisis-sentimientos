@@ -1,0 +1,9 @@
+﻿modelo,metodo_nlp,ngramas,accuracy_validacion,f1_macro_validacion,caracteristicas_tfidf
+regresion_logistica,lemma,"(1, 2)",0.70133,0.59604,14548
+regresion_logistica,stem,"(1, 2)",0.69533,0.59144,14047
+regresion_logistica,stem,"(1, 1)",0.68467,0.58647,4100
+regresion_logistica,lemma,"(1, 1)",0.67533,0.57379,5361
+naive_bayes,stem,"(1, 2)",0.674,0.50364,14047
+naive_bayes,lemma,"(1, 2)",0.67133,0.49968,14548
+naive_bayes,stem,"(1, 1)",0.65533,0.49578,4100
+naive_bayes,lemma,"(1, 1)",0.65333,0.4941,5361
