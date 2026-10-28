@@ -1,0 +1,105 @@
+{
+  "fecha_utc": "2026-10-28T16:04:07.029141+00:00",
+  "modo_rapido": true,
+  "semilla": 42,
+  "clases_ordenadas": [
+    "negativo",
+    "neutral",
+    "positivo"
+  ],
+  "tamano": {
+    "train": 600,
+    "validation": 150,
+    "test": 150
+  },
+  "baseline_f1_macro_validacion": 0.19048,
+  "seleccion": {
+    "modelo": "regresion_logistica",
+    "metodo_nlp": "stem",
+    "ngramas": [
+      1,
+      1
+    ],
+    "f1_macro_validacion_inicial": 0.52929,
+    "hiperparametros_cv": {
+      "modelo__C": 2.0
+    },
+    "f1_macro_cv": 0.47698,
+    "f1_macro_validacion_ajustado": 0.5214,
+    "usa_modelo_ajustado": false,
+    "parametros_finales": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "prueba": {
+    "accuracy": 0.63333,
+    "f1_macro": 0.47587,
+    "classification_report": {
+      "negativo": {
+        "precision": 0.6578947368421053,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7352941176470589,
+        "support": 60.0
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 30.0
+      },
+      "positivo": {
+        "precision": 0.6428571428571429,
+        "recall": 0.75,
+        "f1-score": 0.6923076923076923,
+        "support": 60.0
+      },
+      "accuracy": 0.6333333333333333,
+      "macro avg": {
+        "precision": 0.43358395989974935,
+        "recall": 0.5277777777777778,
+        "f1-score": 0.4758672699849171,
+        "support": 150.0
+      },
+      "weighted avg": {
+        "precision": 0.5203007518796993,
+        "recall": 0.6333333333333333,
+        "f1-score": 0.5710407239819005,
+        "support": 150.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        50,
+        2,
+        8
+      ],
+      [
+        13,
+        0,
+        17
+      ],
+      [
+        13,
+        2,
+        45
+      ]
+    ],
+    "total_errores": 55
+  },
+  "modelo_path": "artifacts/quick_modelo_sentimientos.joblib",
+  "comparacion_path": "docs/quick_model_comparison.csv",
+  "version_sklearn": "1.9.1"
+}
