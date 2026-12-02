@@ -93,3 +93,36 @@ class ResultadoEspecialista(BaseModel):
         ge=0,
         le=1,
     )
+
+
+class RespuestaAgente(BaseModel):
+    """Respuesta final estructurada del agente."""
+
+    estado: EstadoEspecialista
+
+    ruta: RutaAgente | None = None
+
+    especialista: str | None = None
+
+    herramienta: str | None = None
+
+    id_llamada_router: str | None = None
+
+    respuesta: str
+
+    explicacion: str | None = None
+
+    datos: dict[str, Any] | None = None
+
+    advertencia: str | None = None
+
+    llamadas_llm: int = Field(
+        default=0,
+        ge=0,
+    )
+
+    llamadas_herramientas: int = Field(
+        default=0,
+        ge=0,
+    )
+
