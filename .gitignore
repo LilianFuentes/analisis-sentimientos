@@ -24,3 +24,15 @@ data/*.csv
 data/*.parquet
 artifacts/*.joblib
 artifacts/*.pkl
+
+# Configuracion privada del agente
+.env
+.env.*
+!.env.example
+
+# Registros locales del agente
+logs/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
