@@ -185,7 +185,25 @@ Archivos:
 
 Total de nuevas pruebas definidas: 44.
 
-Resultado de ejecución: PENDIENTE DE VALIDACIÓN.
+## Resultados de las pruebas automatizadas
+
+Fecha de validación: 3 de diciembre de 2026.
+
+- Router y herramientas: 17/17.
+- Orquestador: 10/10.
+- Registros persistentes: 5/5.
+- FastAPI y cliente HTTP: 12/12.
+
+Total de pruebas nuevas: 44/44.
+
+Pruebas del proyecto original: 33/33.
+
+Suite completa: 77/77.
+Tiempo de ejecución: 0.838 segundos.
+Resultado: OK.
+
+No se detectaron regresiones en las funcionalidades
+evaluadas del primer parcial.
 
 Consultar evidencias/resultados_pruebas.txt.
 
