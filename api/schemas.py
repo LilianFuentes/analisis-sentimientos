@@ -48,3 +48,28 @@ class EstadoServicio(BaseModel):
     modelo: str
     metodo_nlp: Literal["stem", "lemma"]
     clases: list[str]
+
+
+class SolicitudAgente(BaseModel):
+    """Solicitud enviada al agente inteligente."""
+
+    solicitud: str = Field(
+        ...,
+        strict=True,
+        max_length=5000,
+        description=(
+            "Solicitud en español para el agente "
+            "de análisis de sentimientos."
+        ),
+        examples=[
+            (
+                "Analiza esta reseña: "
+                "El producto llegó defectuoso."
+            ),
+            (
+                "¿Cuál es el F1 macro "
+                "del modelo entrenado?"
+            ),
+        ],
+    )
+
