@@ -17,6 +17,7 @@ from pathlib import Path
 import joblib
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from api.agent_routes import crear_router_agente
 
 from api.schemas import (
     EstadoServicio,
@@ -85,8 +86,13 @@ def crear_app(
 
     app = FastAPI(
         title="API de Análisis de Sentimientos",
-        description="Clasificación de reseñas mediante NLP + TF-IDF + Machine Learning.",
-        version="1.0.0",
+        description=(
+            "Clasificación de reseñas mediante NLP, "
+            "TF-IDF y Machine Learning. "
+            "Incluye un agente inteligente basado "
+            "en Tool Use y Router y especialistas."
+        ),
+        version="2.0.0",
         lifespan=lifespan,
     )
 
@@ -148,6 +154,9 @@ def crear_app(
             "prueba": datos["prueba"],
             "comparacion": request.app.state.comparacion,
         }
+
+    # Rutas del agente inteligente.
+    app.include_router(crear_router_agente())
 
     return app
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from frontend.agent_view import mostrar_agente
 
 from frontend.api_client import ErrorAPI, estado, metricas, predecir, preprocesar, url_predeterminada
 from frontend.formatters import (
@@ -145,13 +146,36 @@ def mostrar_metricas(datos: dict) -> None:
 
 
 # Encabezado
-st.title("🧠 Analizador inteligente de sentimientos")
-st.caption("Proyecto Integrador · Tópicos y Programación Avanzada · NLP + Machine Learning")
-st.write("Analiza reseñas de productos en español. La interfaz consulta a FastAPI; el modelo permanece en el backend.")
+st.title(
+    "🧠 Analizador inteligente de sentimientos"
+)
+
+st.caption(
+    "Proyecto Integrador · "
+    "Tópicos y Programación Avanzada · "
+    "NLP + Machine Learning + Agentes IA"
+)
+
+st.write(
+    "Analiza reseñas de productos en español, "
+    "comprende los resultados del modelo y utiliza "
+    "un agente inteligente para obtener "
+    "interpretaciones y recomendaciones."
+)
 
 with st.sidebar:
     st.header("🔌 Conexión con la API")
-    api_url = st.text_input("URL del backend", value=url_predeterminada(), help="Puerto 8000 de FastAPI")
+    # api_url = st.text_input("URL del backend", value=url_predeterminada(), help="Puerto 8000 de FastAPI")
+    api_url = url_predeterminada().strip().rstrip("/")
+    st.text_input(
+        "URL del backend",
+        value=api_url,
+        disabled=True,
+        help=(
+            "La dirección del backend se configura "
+            "mediante SENTIMENT_API_URL."
+        ),
+    )
     if st.session_state.get("api_anterior") != api_url:
         st.session_state["api_anterior"] = api_url
         st.session_state.pop("ultima_prediccion", None)
@@ -170,8 +194,16 @@ with st.sidebar:
     st.divider()
     st.caption("Máximo 5000 caracteres · Proyecto académico. Las predicciones pueden fallar, especialmente con reseñas neutrales.")
 
-pestana_pred, pestana_nlp, pestana_metricas = st.tabs([
-    "💬 Clasificar reseña", "🔎 Procesamiento NLP", "📊 Métricas del modelo"
+(
+    pestana_pred,
+    pestana_nlp,
+    pestana_metricas,
+    pestana_agente,
+) = st.tabs([
+    "💬 Clasificar reseña",
+    "🔎 Procesamiento NLP",
+    "📊 Métricas del modelo",
+    "🤖 Agente IA",
 ])
 
 with pestana_pred:
@@ -225,3 +257,7 @@ with pestana_metricas:
         st.error(str(exc))
     else:
         mostrar_metricas(datos_metricas)
+
+with pestana_agente:
+
+    mostrar_agente()
