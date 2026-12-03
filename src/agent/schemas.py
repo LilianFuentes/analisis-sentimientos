@@ -95,6 +95,7 @@ class ResultadoEspecialista(BaseModel):
     )
 
 
+
 class RespuestaAgente(BaseModel):
     """Respuesta final estructurada del agente."""
 
@@ -125,4 +126,20 @@ class RespuestaAgente(BaseModel):
         default=0,
         ge=0,
     )
+
+    # Nuevos atributos de la etapa 6.
+
+    execution_id: str | None = None
+
+    fecha_inicio_utc: str | None = None
+
+    duracion_ms: float = Field(
+        default=0,
+        ge=0,
+    )
+
+    registro_guardado: bool = False
+
+    tipo_error: str | None = None
+
 

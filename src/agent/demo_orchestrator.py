@@ -76,6 +76,37 @@ def main() -> None:
 
         print("\n" + "=" * 60)
         print("INFORMACION DE EJECUCION")
+        print(
+            f"Identificador: "
+            f"{resultado.execution_id}"
+        )
+
+        print(
+            f"Fecha UTC: "
+            f"{resultado.fecha_inicio_utc}"
+        )
+
+        print(
+            f"Duracion: "
+            f"{resultado.duracion_ms:.2f} ms"
+        )
+
+        print(
+            f"Duracion en segundos: "
+            f"{resultado.duracion_ms / 1000:.2f} s"
+        )
+
+        print(
+            f"Registro guardado: "
+            f"{'SI' if resultado.registro_guardado else 'NO'}"
+        )
+
+        if resultado.tipo_error:
+
+            print(
+                f"Tipo de error: "
+                f"{resultado.tipo_error}"
+            )
         print("=" * 60)
 
         print(f"Estado: {resultado.estado}")

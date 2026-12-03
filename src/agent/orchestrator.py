@@ -2,7 +2,11 @@
 """Orquestador del agente inteligente de sentimientos."""
 
 from __future__ import annotations
+import math
 
+from datetime import datetime, timezone
+from time import perf_counter
+from uuid import uuid4
 import json
 from typing import Any
 
@@ -37,6 +41,11 @@ from src.agent.prompts import (
     PROMPT_ESPECIALISTA_METRICAS,
 )
 
+from src.agent.execution_logger import (
+    RegistroEjecuciones,
+    ErrorRegistro,
+)
+
 
 PROMPTS_ESPECIALISTAS = {
     "analisis": PROMPT_ESPECIALISTA_ANALISIS,
@@ -56,9 +65,79 @@ class OrquestadorAgente:
     def __init__(
         self,
         config: ConfigAgente | None = None,
+        registro: RegistroEjecuciones | None = None,
     ) -> None:
 
         self.config = config or obtener_config()
+
+        self.registro = (
+            registro
+            if registro is not None
+            else RegistroEjecuciones(self.config)
+        )
+
+    
+    def ejecutar(
+        self,
+        solicitud: str,
+    ) -> RespuestaAgente:
+        """Ejecuta el agente y registra sus resultados."""
+
+        # Identificador único de esta ejecución.
+        execution_id = str(uuid4())
+
+        # Fecha y hora de inicio.
+        fecha_inicio = datetime.now(
+            timezone.utc
+        ).isoformat()
+
+        # Inicio del contador de tiempo.
+        inicio = perf_counter()
+
+        # Ejecutamos toda la lógica de la etapa 5.
+        resultado = self._ejecutar(solicitud)
+
+        # Calculamos el tiempo transcurrido.
+        duracion_ms = round(
+            (perf_counter() - inicio) * 1000,
+            2,
+        )
+
+        # Incorporamos los datos de seguimiento.
+        resultado.execution_id = execution_id
+        resultado.fecha_inicio_utc = fecha_inicio
+        resultado.duracion_ms = duracion_ms
+
+        # Guardamos el resultado en el archivo JSONL.
+        try:
+
+            self.registro.guardar(
+                solicitud=solicitud,
+                respuesta=resultado,
+            )
+
+            resultado.registro_guardado = True
+
+        except ErrorRegistro:
+
+            resultado.registro_guardado = False
+
+            mensaje = (
+                "La ejecución finalizó, pero no fue "
+                "posible guardar su registro."
+            )
+
+            if resultado.advertencia:
+
+                resultado.advertencia += (
+                    "\n" + mensaje
+                )
+
+            else:
+
+                resultado.advertencia = mensaje
+
+        return resultado
 
     def _validar_solicitud(
         self,
@@ -106,6 +185,65 @@ class OrquestadorAgente:
             sentimiento = datos["sentimiento"]
 
             probabilidades = datos["probabilidades"]
+
+            clases = {
+                "negativo",
+                "neutral",
+                "positivo",
+            }
+
+            if not isinstance(probabilidades, dict):
+
+                raise ValueError(
+                    "Las probabilidades no son válidas."
+                )
+
+            if set(probabilidades) != clases:
+
+                raise ValueError(
+                    "Las clases de la predicción "
+                    "son incorrectas."
+                )
+
+            for probabilidad in probabilidades.values():
+
+                if (
+                    not isinstance(probabilidad, (int, float))
+                    or isinstance(probabilidad, bool)
+                    or not math.isfinite(probabilidad)
+                    or not 0 <= probabilidad <= 1
+                ):
+
+                    raise ValueError(
+                        "Se recibió una probabilidad inválida."
+                    )
+
+            if not math.isclose(
+                sum(probabilidades.values()),
+                1.0,
+                rel_tol=0.0,
+                abs_tol=0.00003,
+            ):
+
+                raise ValueError(
+                    "La suma de probabilidades es incorrecta."
+                )
+
+            if sentimiento not in clases:
+
+                raise ValueError(
+                    "El sentimiento recibido no es válido."
+                )
+
+            if probabilidades[sentimiento] != max(
+                probabilidades.values()
+            ):
+
+                raise ValueError(
+                    "El sentimiento no coincide con "
+                    "la probabilidad máxima."
+                )
+        
 
             return (
                 f"Sentimiento: {sentimiento.upper()}\n\n"
@@ -222,7 +360,7 @@ class OrquestadorAgente:
 
         return texto
 
-    def ejecutar(
+    def _ejecutar(
         self,
         solicitud: str,
     ) -> RespuestaAgente:
@@ -245,6 +383,7 @@ class OrquestadorAgente:
             return RespuestaAgente(
                 estado="error",
                 respuesta=str(exc),
+                tipo_error="EntradaInvalida",
             )
 
         try:
@@ -307,6 +446,11 @@ class OrquestadorAgente:
                         resultado.mensaje
                         or "No se pudo completar la solicitud."
                     ),
+                    tipo_error=(
+                        "ErrorHerramienta"
+                        if resultado.estado == "error"
+                        else None
+                    ),
                     llamadas_llm=llamadas_llm,
                     **informacion_ejecucion,
                 )
@@ -328,6 +472,7 @@ class OrquestadorAgente:
                         "El servicio devolvió datos "
                         "incompletos o inválidos."
                     ),
+                    tipo_error="RespuestaHerramientaInvalida",
                     llamadas_llm=llamadas_llm,
                     **informacion_ejecucion,
                 )
@@ -409,7 +554,7 @@ class OrquestadorAgente:
             ErrorLLM,
             ErrorRouter,
             ValueError,
-        ):
+        ) as exc:
 
             return RespuestaAgente(
                 estado="error",
@@ -418,6 +563,7 @@ class OrquestadorAgente:
                     "del agente. Verifica la configuración "
                     "y la disponibilidad del modelo de lenguaje."
                 ),
+                tipo_error=type(exc).__name__,
                 llamadas_llm=llamadas_llm,
             )
 
